@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>アンチクリーナーを入手｜セットアップ</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .hero-lite{background:radial-gradient(900px 400px at 80% -20%,#1e1b4b,var(--ink) 60%);color:#fff;
+    padding:64px 0 40px;text-align:center;}
+  .hero-lite h1{font-size:36px;font-weight:800;margin-bottom:12px;}
+  .hero-lite p{color:#cbd5e1;font-size:16px;}
+  .setup{max-width:720px;margin:-30px auto 0;padding:0 24px 60px;position:relative;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 8px;
+    box-shadow:0 18px 50px rgba(15,23,42,.10);}
+  .stepline{display:flex;align-items:flex-start;gap:18px;padding:22px;border-bottom:1px solid var(--line);}
+  .stepline:last-child{border-bottom:none;}
+  .sn{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--lav);color:var(--purple-d);
+    font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;}
+  .sn.done{background:var(--purple-d);color:#fff;}
+  .sc{flex:1;}
+  .sc h3{font-size:17px;margin-bottom:4px;}
+  .sc p{color:var(--slate);font-size:14px;margin-bottom:12px;}
+  .big-cta{margin:18px 0 6px;}
+  .big-cta .btn{font-size:16px;padding:15px 30px;}
+  .reassure{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--slate2);font-size:13px;}
+  .reassure span{display:inline-flex;align-items:center;gap:6px;}
+  .reassure b{color:var(--green);}
+  @media(max-width:600px){.hero-lite h1{font-size:27px;}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="shield" viewBox="0 0 24 24">
+    <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z" fill="#6366f1"/>
+    <path d="M8.5 12 l2.3 2.3 L16 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><svg class="mark"><use href="#shield"/></svg>アンチクリーナー</a>
+    <a class="back" href="index.html">← トップに戻る</a>
+  </div>
+</header>
+
+<section class="hero-lite">
+  <div class="wrap">
+    <h1>アンチクリーナーを入手</h1>
+    <p>あと2分で準備完了。むずかしい操作はありません。</p>
+  </div>
+</section>
+
+<div class="setup">
+  <div class="card">
+    <div class="stepline">
+      <div class="sn">1</div>
+      <div class="sc">
+        <h3>アプリを追加する</h3>
+        <p>下のボタンを押すと、ブラウザに追加されます。ダウンロードや会員登録は不要です。</p>
+        <div class="big-cta">
+          <a href="#" class="btn btn-primary" data-action="install">＋ Chromeに追加（無料）</a>
+        </div>
+      </div>
+    </div>
+    <div class="stepline">
+      <div class="sn">2</div>
+      <div class="sc">
+        <h3>Xを開いてログイン</h3>
+        <p>いつものようにXを開くだけ。アンチクリーナーが自動でうしろに待機します。</p>
+      </div>
+    </div>
+    <div class="stepline">
+      <div class="sn">3</div>
+      <div class="sc">
+        <h3>守りの強さを選ぶ</h3>
+        <p>右上のアイコンから「バランス／ガード／炎上耐性」を選択。あとは自動で誹謗中傷を消し続けます。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="reassure">
+    <span>🔒 投稿内容は<b>あなたの端末内</b>で処理</span>
+    <span>💳 クレジットカード不要</span>
+    <span>⚡ 設定は約2分</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><svg class="mark" style="width:22px;height:22px;vertical-align:middle"><use href="#shield"/></svg> アンチクリーナー</div>
+    <div>
+      <a href="index.html">トップ</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a><a href="tokushoho.html">特商法表記</a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+</body>
+</html>
