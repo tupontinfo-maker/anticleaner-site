@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ご登録ありがとうございます｜アンチクリーナー</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .hero-lite{background:radial-gradient(900px 400px at 80% -20%,#1e1b4b,var(--ink) 60%);color:#fff;
+    padding:60px 0 40px;text-align:center;}
+  .hero-lite .check{width:64px;height:64px;border-radius:50%;background:#059669;display:inline-flex;
+    align-items:center;justify-content:center;margin-bottom:16px;}
+  .hero-lite h1{font-size:32px;font-weight:800;margin-bottom:8px;}
+  .hero-lite p{color:#cbd5e1;font-size:15px;}
+  .wrap-narrow{max-width:640px;margin:-26px auto 0;padding:0 24px 60px;position:relative;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;
+    box-shadow:0 18px 50px rgba(15,23,42,.10);}
+  .lic-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:8px;}
+  .lic-box{display:flex;gap:8px;align-items:stretch;}
+  .lic-key{flex:1;font-family:Consolas,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;padding:13px 14px;color:var(--ink);word-break:break-all;user-select:all;}
+  .copy-btn{flex:0 0 auto;border:none;border-radius:10px;background:var(--purple-d);color:#fff;
+    font-weight:700;font-size:14px;padding:0 18px;cursor:pointer;}
+  .copy-btn:hover{background:var(--purple);}
+  .copy-btn.done{background:var(--green);}
+  .steps{margin-top:24px;}
+  .steps li{margin:0 0 12px 20px;font-size:14px;color:var(--slate);}
+  .steps b{color:var(--ink);}
+  .loading,.err{font-size:14px;color:var(--slate);padding:8px 0;}
+  .err{color:#dc2626;}
+  .cta-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;}
+  .note{margin-top:18px;background:var(--lav);border:1px solid var(--lav3);border-radius:10px;
+    padding:12px 14px;font-size:12.5px;color:var(--slate);}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="shield" viewBox="0 0 24 24">
+    <path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z" fill="#6366f1"/>
+    <path d="M8.5 12 l2.3 2.3 L16 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><svg class="mark"><use href="#shield"/></svg>アンチクリーナー</a>
+    <a class="back" href="index.html">トップ</a>
+  </div>
+</header>
+
+<section class="hero-lite">
+  <div class="wrap">
+    <div class="check">
+      <svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12 l4 4 L19 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>ご登録ありがとうございます</h1>
+    <p>下のライセンスキーを拡張機能に貼れば、すぐに使えます。</p>
+  </div>
+</section>
+
+<div class="wrap-narrow">
+  <div class="card">
+    <div class="lic-label">あなたのライセンスキー</div>
+    <div id="licArea">
+      <div class="loading" id="loading">ライセンスキーを発行中…</div>
+    </div>
+
+    <ol class="steps" id="steps" style="display:none">
+      <li>上の <b>「コピー」</b> でライセンスキーをコピー</li>
+      <li>拡張機能の <b>アイコン → 詳細設定</b> を開く</li>
+      <li><b>「ライセンスキー」</b>欄に貼って <b>保存</b> → 完了！</li>
+    </ol>
+
+    <div class="cta-row" id="ctaRow" style="display:none">
+      <a href="welcome.html" class="btn btn-primary" data-action="install">拡張機能を入手する</a>
+    </div>
+
+    <div class="note">
+      このキーは大切に保管してください（拡張機能の設定にも保存されます）。<br>
+      解約するとキーは無効になります。
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><svg class="mark" style="width:22px;height:22px;vertical-align:middle"><use href="#shield"/></svg> アンチクリーナー</div>
+    <div><a href="index.html">トップ</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a></div>
+  </div>
+</footer>
+
+<script>
+  var BACKEND_URL = "https://anticleaner-api.vercel.app";
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var sid = params.get("session_id");
+    var area = document.getElementById("licArea");
+    function showError(msg) { area.innerHTML = '<div class="err">' + msg + '</div>'; }
+
+    if (!sid) {
+      showError("決済情報が見つかりません。お手数ですが、購入後のページから再度お開きください。");
+      return;
+    }
+    fetch(BACKEND_URL + "/api/license?session_id=" + encodeURIComponent(sid))
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.license) {
+          showError("ライセンスの確認に失敗しました。少し待って再読み込みするか、サポートにご連絡ください。");
+          return;
+        }
+        var key = res.j.license;
+        area.innerHTML =
+          '<div class="lic-box">' +
+            '<div class="lic-key" id="licKey">' + key + '</div>' +
+            '<button class="copy-btn" id="copyBtn">コピー</button>' +
+          '</div>';
+        document.getElementById("steps").style.display = "block";
+        document.getElementById("ctaRow").style.display = "flex";
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          navigator.clipboard.writeText(key).then(function () {
+            var b = document.getElementById("copyBtn");
+            b.textContent = "コピーしました"; b.classList.add("done");
+            setTimeout(function () { b.textContent = "コピー"; b.classList.remove("done"); }, 2000);
+          });
+        });
+      })
+      .catch(function () { showError("通信エラーが発生しました。再読み込みしてください。"); });
+  })();
+</script>
+</body>
+</html>
